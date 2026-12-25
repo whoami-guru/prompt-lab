@@ -1,0 +1,1 @@
+# Nothing to install: the lab uses only the Python standard library (Python 3.9 or newer).

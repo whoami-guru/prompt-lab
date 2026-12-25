@@ -1,0 +1,249 @@
+{
+  "summarise": {
+    "title": "Summarise a campus notice",
+    "goal": "At most 3 bullet points, each 20 words or fewer, keeping every date, time, place and amount exactly as written.",
+    "checks": {
+      "max_bullets": 3,
+      "max_words_per_bullet": 20,
+      "numbers_from_input_only": true
+    },
+    "inputs": [
+      {
+        "id": "S1",
+        "text": "WATER SUPPLY NOTICE - Narmada Hostel. Dear residents, the municipal corporation will repair the main pipeline on Thursday, 12 February. Water supply to Narmada Hostel will be off from 9:00 am to 4:00 pm that day. Please store water the night before. Drinking water cans will be placed on the ground floor near the mess from 8:30 am. The laundry room will stay closed until 5:00 pm. Residents who need water for medical reasons can contact the warden's office (room N-001) in advance. We regret the inconvenience and thank you for your patience. - Hostel Office",
+        "must_keep": [
+          "12 February",
+          "9:00 am",
+          "4:00 pm"
+        ]
+      },
+      {
+        "id": "S2",
+        "text": "From the Librarian: Changes to borrowing rules from 1 March. Over the last semester many students asked for longer loans during project work. From 1 March, final-year students can borrow up to 6 books for 21 days. All other undergraduates keep the current limit of 4 books for 14 days. The late fine stays at 5 rupees per book per day. E-books on the library portal do not count towards these limits. Students with books overdue by more than 30 days will not be able to borrow until they are returned. Questions can be sent to library@riverbend.example.",
+        "must_keep": [
+          "1 March",
+          "6 books",
+          "21 days"
+        ]
+      },
+      {
+        "id": "S3",
+        "text": "Minutes of the Robotics Club meeting, 3 September. Present: 14 members and the faculty adviser, Dr Kavitha Nair. 1. The club will take part in the inter-college line-follower contest on 18 October in Coimbatore. Two teams of three will be chosen by trials on 25 September. 2. The club's budget request of 18,000 rupees for sensors and batteries was approved by the Student Activities Office. 3. Lab sessions move from Wednesdays to Fridays, 4:30 pm to 6:30 pm, in room D-204. 4. Next meeting: 17 September. Minutes recorded by Arjun Mehta, club secretary.",
+        "must_keep": [
+          "18 October",
+          "25 September",
+          "18,000"
+        ]
+      },
+      {
+        "id": "S4",
+        "text": "Campus hackathon draws record numbers. More than 220 students in 61 teams took part in HackRiver 2026, the institute's 24-hour hackathon, held on 7 and 8 November in the Central Library's new innovation hall. Teams built apps for campus problems, from canteen queue tracking to lost-and-found matching. The winning team, Byte Brigade, built a tool that warns students when their attendance in a subject falls near the 75% limit. They won 25,000 rupees and a visit to a partner software company. Organisers said the event used 30% less printed paper than last year by moving all registration online.",
+        "must_keep": [
+          "220",
+          "75%",
+          "25,000"
+        ]
+      },
+      {
+        "id": "S5",
+        "text": "Dear students of CS-305 (Databases), please note three changes to the mini-project. First, the submission deadline moves from 20 November to 27 November because of the extra holiday. Second, each team must now include an ER diagram and at least 15 sample rows per table in the report. Third, the demo will be in Lab C-112 instead of the classroom; each team gets 10 minutes, and the schedule will be posted on the portal by 22 November. Teams that already submitted may resubmit once without penalty. Regards, Prof. S. Iyer.",
+        "must_keep": [
+          "27 November",
+          "15 sample rows",
+          "10 minutes"
+        ]
+      }
+    ]
+  },
+  "extract": {
+    "title": "Turn a messy lost-and-found message into JSON",
+    "goal": "Exactly these fields: item, colour, place, date_lost (YYYY-MM-DD), time (HH:MM, 24-hour), contact_room, reward_offered (true or false). Use null for anything the message does not say. Assume the year is 2026.",
+    "schema": {
+      "type": "object",
+      "required": [
+        "item",
+        "colour",
+        "place",
+        "date_lost",
+        "time",
+        "contact_room",
+        "reward_offered"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "item": {
+          "type": "string",
+          "minLength": 2
+        },
+        "colour": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "place": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "date_lost": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "time": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "contact_room": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "reward_offered": {
+          "type": "boolean"
+        }
+      }
+    },
+    "inputs": [
+      {
+        "id": "E1",
+        "text": "hi all!! lost my black bottle (milton one, has stickers) somewhere in the central library reading hall on 14 jan around 3pm. if anyone finds pls drop at room K-214, kaveri hostel. thanks",
+        "gold": {
+          "item": "water bottle",
+          "colour": "black",
+          "place": "Central Library reading hall",
+          "date_lost": "2026-01-14",
+          "time": "15:00",
+          "contact_room": "K-214",
+          "reward_offered": false
+        },
+        "also_accept": {
+          "item": [
+            "bottle"
+          ]
+        }
+      },
+      {
+        "id": "E2",
+        "text": "URGENT - my blue casio calculator (fx-991) went missing after the maths exam yesterday (thursday 5th feb) in exam hall B. can't do assignments without it. will give 200 rs to whoever returns it. Narmada N-118",
+        "gold": {
+          "item": "calculator",
+          "colour": "blue",
+          "place": "Exam Hall B",
+          "date_lost": "2026-02-05",
+          "time": null,
+          "contact_room": "N-118",
+          "reward_offered": true
+        }
+      },
+      {
+        "id": "E3",
+        "text": "Found? No - LOST. Grey hoodie with the robotics club logo. Left it on the bench outside the canteen at about quarter past 1 in the afternoon, today (20 March). Please message me, I am in room D-07 of the day scholars' rest room... reward: chocolates :)",
+        "gold": {
+          "item": "hoodie",
+          "colour": "grey",
+          "place": "bench outside the canteen",
+          "date_lost": "2026-03-20",
+          "time": "13:15",
+          "contact_room": "D-07",
+          "reward_offered": true
+        }
+      },
+      {
+        "id": "E4",
+        "text": "Has anyone seen a set of keys? Two keys on a red keychain shaped like a guitar. I think they fell out of my bag in the basketball court on Monday evening. No idea about the time. Contact the Help Desk if found.",
+        "gold": {
+          "item": "keys",
+          "colour": "red",
+          "place": "basketball court",
+          "date_lost": null,
+          "time": null,
+          "contact_room": null,
+          "reward_offered": false
+        },
+        "also_accept": {
+          "item": [
+            "keychain"
+          ],
+          "colour": [
+            null
+          ]
+        }
+      },
+      {
+        "id": "E5",
+        "text": "lost: silver earring (only one, small hoop) - lab C-112 or the corridor near it, 2 april, between 10.30 and 11. it was my grandmother's so it means a lot. room K-302. I'll treat you to the canteen's best samosas!",
+        "gold": {
+          "item": "earring",
+          "colour": "silver",
+          "place": "Lab C-112 or the corridor near it",
+          "date_lost": "2026-04-02",
+          "time": "10:30",
+          "contact_room": "K-302",
+          "reward_offered": true
+        }
+      }
+    ]
+  },
+  "email": {
+    "title": "Write a polite email",
+    "goal": "A subject line, a greeting, the request with every fact given, a thank-you and the sender's name. 150 words or fewer. Polite, not grovelling. No placeholders such as [Your Name].",
+    "checks": {
+      "max_words": 150,
+      "needs_subject": true
+    },
+    "inputs": [
+      {
+        "id": "M1",
+        "text": "To: Prof. S. Iyer (CS-305 Databases)\nFrom: Neha Kulkarni, roll number 23CS041\nAsk: two more days for the mini-project report (new date 29 November)\nWhy: had viral fever from 22 to 25 November; doctor's note attached\nTone: polite and direct",
+        "must_keep": [
+          "29 November",
+          "23CS041",
+          "doctor"
+        ]
+      },
+      {
+        "id": "M2",
+        "text": "To: The Warden, Kaveri Hostel\nFrom: Divya Menon, room K-214\nAsk: move to a room on a lower floor\nWhy: knee injury from a sports accident, stairs are painful for the next 6 weeks; can share the physiotherapist's letter\nTone: polite",
+        "must_keep": [
+          "K-214",
+          "6 weeks",
+          "lower floor"
+        ]
+      },
+      {
+        "id": "M3",
+        "text": "To: Ms. Farah Siddiqui, HR, Lumen Analytics (a company)\nFrom: Rohan Das, final-year B.Tech student\nAsk: an update on the data analyst internship application sent on 3 November (reference LA-INT-2291)\nWhy: has another offer and must reply to them by 10 December\nTone: polite, not pushy",
+        "must_keep": [
+          "3 November",
+          "LA-INT-2291",
+          "10 December"
+        ]
+      },
+      {
+        "id": "M4",
+        "text": "To: Aisha Khan, secretary of the Debate Society\nFrom: Kabir Sharma, society member\nAsk: forgive missing the planning meeting on 9 September and send the notes\nWhy: was at the hospital with a family member; can take on the poster task\nTone: friendly and sorry",
+        "must_keep": [
+          "9 September",
+          "notes",
+          "poster"
+        ]
+      },
+      {
+        "id": "M5",
+        "text": "To: The Librarian, Central Library\nFrom: Sneha Patil, B.Sc. second year\nAsk: cancel a late fine of 35 rupees\nWhy: tried to renew online on 11 October but the portal was down all day (has a screenshot)\nTone: polite and brief",
+        "must_keep": [
+          "35 rupees",
+          "11 October",
+          "screenshot"
+        ]
+      }
+    ]
+  }
+}

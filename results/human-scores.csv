@@ -1,0 +1,61 @@
+job,version,model,input,correct,faithful,format,tone,total,note
+summarise,v1,gemini:gemini-3.5-flash-lite,S1,2,2,1,1,6,
+summarise,v1,gemini:gemini-3.5-flash-lite,S2,2,2,1,1,6,
+summarise,v1,gemini:gemini-3.5-flash-lite,S3,2,1,0,1,4,Unfilled library ID placeholder.
+summarise,v1,gemini:gemini-3.5-flash-lite,S4,2,2,0,1,5,Not JSON.
+summarise,v1,gemini:gemini-3.5-flash-lite,S5,2,1,1,1,5,Place should specify bench outside canteen.
+summarise,v2,gemini:gemini-3.5-flash-lite,S1,2,2,0,1,5,Not JSON.
+summarise,v2,gemini:gemini-3.5-flash-lite,S2,2,2,1,1,6,
+summarise,v2,gemini:gemini-3.5-flash-lite,S3,2,2,0,1,5,Extra heading and long bullet.
+summarise,v2,gemini:gemini-3.5-flash-lite,S4,2,2,1,1,6,
+summarise,v2,gemini:gemini-3.5-flash-lite,S5,2,2,1,1,6,
+summarise,v2,groq:openai/gpt-oss-20b,S1,1,1,1,1,4,Water cutoff end time incorrectly says am instead of pm.
+summarise,v2,groq:openai/gpt-oss-20b,S2,2,1,1,1,5,Undergraduates should specify other undergraduates.
+summarise,v2,groq:openai/gpt-oss-20b,S3,2,2,1,1,6,Key facts retained; concise.
+summarise,v2,groq:openai/gpt-oss-20b,S4,1,1,1,1,4,Omits 75% attendance threshold.
+summarise,v2,groq:openai/gpt-oss-20b,S5,2,2,1,1,6,"Includes deadline, report, demo and resubmission details."
+summarise,v3,gemini:gemini-3.5-flash-lite,S1,2,2,1,1,6,
+summarise,v3,gemini:gemini-3.5-flash-lite,S2,2,1,0,1,4,Unprovided top-choice claim and placeholders.
+summarise,v3,gemini:gemini-3.5-flash-lite,S3,2,2,1,1,6,
+summarise,v3,gemini:gemini-3.5-flash-lite,S4,1,1,1,1,4,Monday alone does not establish a date.
+summarise,v3,gemini:gemini-3.5-flash-lite,S5,2,1,1,1,5,Says 220 rather than more than 220; omits 75%.
+extract,v1,gemini:gemini-3.5-flash-lite,E1,2,2,1,1,6,
+extract,v1,gemini:gemini-3.5-flash-lite,E2,2,2,1,1,6,
+extract,v1,gemini:gemini-3.5-flash-lite,E3,2,2,1,1,6,
+extract,v1,gemini:gemini-3.5-flash-lite,E4,2,2,1,1,6,
+extract,v1,gemini:gemini-3.5-flash-lite,E5,2,2,1,1,6,
+extract,v2,gemini:gemini-3.5-flash-lite,E1,2,2,0,1,5,Not limited to three bullets.
+extract,v2,gemini:gemini-3.5-flash-lite,E2,1,1,1,1,4,"Omits fines, e-books and overdue restriction."
+extract,v2,gemini:gemini-3.5-flash-lite,E3,2,1,1,1,5,Omits near the mess and advance contact.
+extract,v2,gemini:gemini-3.5-flash-lite,E4,2,2,1,1,6,
+extract,v2,gemini:gemini-3.5-flash-lite,E5,2,2,1,1,6,
+extract,v3,gemini:gemini-3.5-flash-lite,E1,2,1,1,1,5,Omits two teams of three and next meeting.
+extract,v3,gemini:gemini-3.5-flash-lite,E2,2,2,0,1,5,Not JSON.
+extract,v3,gemini:gemini-3.5-flash-lite,E3,2,2,1,1,6,
+extract,v3,gemini:gemini-3.5-flash-lite,E4,2,2,0,1,5,Includes introduction and extra bullet.
+extract,v3,gemini:gemini-3.5-flash-lite,E5,2,2,0,1,5,Not JSON.
+extract,v3,groq:openai/gpt-oss-20b,E1,2,2,1,1,6,Item includes extra description; otherwise supported.
+extract,v3,groq:openai/gpt-oss-20b,E2,2,2,1,1,6,Valid JSON; extra item and room descriptors.
+extract,v3,groq:openai/gpt-oss-20b,E3,2,2,1,1,6,All key fields supported.
+extract,v3,groq:openai/gpt-oss-20b,E4,2,2,1,1,6,Help Desk is explicitly named; schema valid.
+extract,v3,groq:openai/gpt-oss-20b,E5,2,2,1,1,6,Valid JSON; item includes extra description.
+email,v1,gemini:gemini-3.5-flash-lite,M1,2,1,1,1,5,Omits attendance warning and 75% limit.
+email,v1,gemini:gemini-3.5-flash-lite,M2,2,2,0,1,5,"Five bullets, not three."
+email,v1,gemini:gemini-3.5-flash-lite,M3,2,2,1,1,6,
+email,v1,gemini:gemini-3.5-flash-lite,M4,2,2,1,1,6,
+email,v1,gemini:gemini-3.5-flash-lite,M5,1,1,1,1,4,"Omits approved 18,000 rupees budget."
+email,v2,gemini:gemini-3.5-flash-lite,M1,2,2,1,1,6,
+email,v2,gemini:gemini-3.5-flash-lite,M2,2,1,1,1,5,Adds that everything is okay now.
+email,v2,gemini:gemini-3.5-flash-lite,M3,2,2,1,1,6,
+email,v2,gemini:gemini-3.5-flash-lite,M4,2,2,0,1,5,Not bullets only.
+email,v2,gemini:gemini-3.5-flash-lite,M5,2,2,1,1,6,
+email,v2,groq:openai/gpt-oss-20b,M1,2,2,1,1,6,"Includes request, dates and attachment."
+email,v2,groq:openai/gpt-oss-20b,M2,2,1,1,1,5,Adds that pain worsened over the past week.
+email,v2,groq:openai/gpt-oss-20b,M3,2,2,1,1,6,"Includes reference, date and response deadline."
+email,v2,groq:openai/gpt-oss-20b,M4,2,2,1,1,6,"Includes apology, reason, notes and poster offer."
+email,v2,groq:openai/gpt-oss-20b,M5,2,2,1,1,6,"Includes fine, date and screenshot."
+email,v3,gemini:gemini-3.5-flash-lite,M1,2,1,1,1,5,Omits resubmission option.
+email,v3,gemini:gemini-3.5-flash-lite,M2,2,2,0,1,5,Not JSON.
+email,v3,gemini:gemini-3.5-flash-lite,M3,2,2,1,1,6,
+email,v3,gemini:gemini-3.5-flash-lite,M4,2,2,1,1,6,
+email,v3,gemini:gemini-3.5-flash-lite,M5,2,1,0,1,4,Adds doctor advice and contact placeholder.

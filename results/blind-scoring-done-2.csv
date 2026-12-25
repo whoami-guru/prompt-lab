@@ -1,0 +1,81 @@
+﻿code,job,input,output,correct,faithful,format,tone,note
+B001,summarise,S3,"- Inter‑college line‑follower contest on 18 October in Coimbatore; two teams of three chosen by trials on 25 September.  
+- Budget request of 18,000 rupees approved by Student Activities Office; lab sessions now Friday 4:30‑6:30 pm in room D‑204.  
+- Next meeting: 17 September.",2,2,1,1,Key facts retained; concise.
+B002,extract,E5,"{""item"":""silver earring"",""colour"":null,""place"":""lab C-112 or corridor near it"",""date_lost"":""2026-04-02"",""time"":""10:30"",""contact_room"":""K-302"",""reward_offered"":true}",2,2,1,1,Valid JSON; item includes extra description.
+B003,email,M1,"To: Prof. S. Iyer (CS‑305 Databases)  
+From: Neha Kulkarni, roll number 23CS041  
+
+**Subject:** Request for Extension on Mini‑Project Report Deadline  
+
+Dear Prof. Iyer,
+
+I hope you are doing well. I am writing to request an extension of two days for the mini‑project report, so that the new deadline would be 29 November. I was unwell with a viral fever from 22 to 25 November and have attached the doctor’s note for your reference.
+
+Thank you for your consideration.
+
+Sincerely,  
+Neha Kulkarni (roll no. 23CS041)",2,2,1,1,"Includes request, dates and attachment."
+B004,extract,E1,"{""item"":""black bottle (milton one, has stickers)"",""colour"":""black"",""place"":""central library reading hall"",""date_lost"":""2026-01-14"",""time"":""15:00"",""contact_room"":""K-214"",""reward_offered"":false}",2,2,1,1,Item includes extra description; otherwise supported.
+B005,extract,E4,"{""item"":""keys"",""colour"":""red"",""place"":""basketball court"",""date_lost"":null,""time"":null,""contact_room"":""Help Desk"",""reward_offered"":false}",2,2,1,1,Help Desk is explicitly named; schema valid.
+B006,email,M5,"**Subject:** Request for Cancellation of Late Fine  
+
+Dear Sir/Madam,
+
+I am Sneha Patil, a second‑year B.Sc. student, writing to request the cancellation of a 35‑rupee late fine on my library account. On 11 October I attempted to renew my borrowed book through the online portal, but the site was down all day. I have attached a screenshot of the error message for your reference.
+
+I would appreciate your assistance in waiving this fine. Thank you for your time and consideration.
+
+Kind regards,  
+Sneha Patil  
+B.Sc. second year",2,2,1,1,"Includes fine, date and screenshot."
+B007,email,M3,"**Subject:** Follow‑up on Data Analyst Internship Application – LA‑INT‑2291  
+
+Dear Ms. Siddiqui,
+
+I hope this message finds you well. I am writing to kindly inquire about the status of my application for the Data Analyst Internship (reference LA‑INT‑2291) submitted on 3 November. I remain very enthusiastic about the opportunity at Lumen Analytics and would greatly appreciate any update you can share.
+
+I have recently received another offer and need to respond by 10 December. Knowing your timeline would help me make an informed decision.
+
+Thank you very much for your time and consideration. I look forward to your response.
+
+Best regards,  
+Rohan Das",2,2,1,1,"Includes reference, date and response deadline."
+B008,extract,E2,"{""item"":""blue casio calculator (fx-991)"",""colour"":""blue"",""place"":""exam hall B"",""date_lost"":""2026-02-05"",""time"":null,""contact_room"":""Narmada N-118"",""reward_offered"":true}",2,2,1,1,Valid JSON; extra item and room descriptors.
+B009,extract,E3,"{""item"":""grey hoodie"",""colour"":""grey"",""place"":""bench outside the canteen"",""date_lost"":""2026-03-20"",""time"":""13:15"",""contact_room"":""D-07"",""reward_offered"":true}",2,2,1,1,All key fields supported.
+B010,email,M2,"**Subject:** Request for Room Relocation Due to Medical Condition  
+
+Dear Warden,  
+
+I hope you are well. I am writing from room K‑214 to respectfully request a transfer to a lower‑floor room. I recently sustained a knee injury in a sports accident, and the pain from climbing stairs has worsened over the past week. For the next six weeks, stairs are difficult to use. I have a letter from my physiotherapist that I can provide upon request.  
+
+I appreciate your understanding and assistance with this matter.  
+
+Thank you for your consideration.  
+
+Sincerely,  
+Divya Menon",2,1,1,1,Adds that pain worsened over the past week.
+B011,summarise,S4,"- HackRiver 2026 had >220 students, 61 teams, 24‑hour hackathon on 7 and 8 November at Central Library's new innovation hall.  
+- Byte Brigade won 25,000 rupees and a partner software company visit for their attendance‑limit warning tool.  
+- Organisers cut paper by 30% this year, moving all registration online.",1,1,1,1,Omits 75% attendance threshold.
+B012,summarise,S2,"- From 1 March, final‑year students can borrow up to 6 books for 21 days.  
+- Undergraduates keep 4 books for 14 days; e‑books do not count; email queries: library@riverbend.example.  
+- Late fine remains 5 rupees per book per day; overdue >30 days blocks borrowing until return.",2,1,1,1,Undergraduates should specify other undergraduates.
+B013,summarise,S1,"- Water supply off Thursday, 12 February 9:00‑4:00 am. Store water overnight.  
+- Drinking water cans on ground floor near mess from 8:30 am.  
+- Laundry room closed until 5:00 pm. Medical water requests: warden N‑001.",1,1,1,1,Water cutoff end time incorrectly says am instead of pm.
+B014,email,M4,"**Subject:** Request for Meeting Notes and Poster Task Assistance  
+
+Dear Aisha,
+
+I hope you’re well. I’m writing to apologise for missing the planning meeting on 9 September. I was at the hospital with a family member and could not attend. I would greatly appreciate it if you could send me the meeting notes at your earliest convenience.
+
+Additionally, I would be happy to take on the poster task for the upcoming debate. Please let me know what details you need from me.
+
+Thank you for your understanding and support. I look forward to contributing to the society.
+
+Best regards,  
+Kabir Sharma",2,2,1,1,"Includes apology, reason, notes and poster offer."
+B015,summarise,S5,"- Submission deadline moved from 20 November to 27 November due to extra holiday.  
+- Report now requires ER diagram and at least 15 sample rows per table; demo in Lab C-112, 10 minutes each.  
+- Resubmit once without penalty; demo schedule posted on portal by 22 November.",2,2,1,1,"Includes deadline, report, demo and resubmission details."

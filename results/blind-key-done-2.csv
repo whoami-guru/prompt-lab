@@ -1,0 +1,16 @@
+code,job,version,model,input
+B001,summarise,v2,groq:openai/gpt-oss-20b,S3
+B002,extract,v3,groq:openai/gpt-oss-20b,E5
+B003,email,v2,groq:openai/gpt-oss-20b,M1
+B004,extract,v3,groq:openai/gpt-oss-20b,E1
+B005,extract,v3,groq:openai/gpt-oss-20b,E4
+B006,email,v2,groq:openai/gpt-oss-20b,M5
+B007,email,v2,groq:openai/gpt-oss-20b,M3
+B008,extract,v3,groq:openai/gpt-oss-20b,E2
+B009,extract,v3,groq:openai/gpt-oss-20b,E3
+B010,email,v2,groq:openai/gpt-oss-20b,M2
+B011,summarise,v2,groq:openai/gpt-oss-20b,S4
+B012,summarise,v2,groq:openai/gpt-oss-20b,S2
+B013,summarise,v2,groq:openai/gpt-oss-20b,S1
+B014,email,v2,groq:openai/gpt-oss-20b,M4
+B015,summarise,v2,groq:openai/gpt-oss-20b,S5
